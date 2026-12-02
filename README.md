@@ -5,6 +5,13 @@ This is the rewritten version of freeBOOT; Wrote for fbBuild / xeBuild by [cOz].
 
 ## Build
 
-`cmake -B build -DXENON_PREFIX=[PATH_TO_DEVKITXENON_BIN]/xenon-`
+Uses `$(DEVKITXENON)/bin/xenon-*` (defaults to `/home/e3xp0/Projects/gxbuild/libxenon-toolchain` when unset or missing):
 
-`cmake --build build`
+```sh
+make
+```
+
+Outputs:
+- `build/freeboot.elf`
+- `build/freeboot.bin`
+- `build/freeboot.h`

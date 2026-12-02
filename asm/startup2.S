@@ -52,8 +52,8 @@ _start:
 	ld 		%rtoc, 8(%r3)
 	bl      start					// returns 1 to start xell, 0 to reboot
 
-	cmplwi  %r3, 0
-	bne     startXell
+	//cmplwi  %r3, 0
+	//bne     startXell
 
 	lis     %r31, 0x8000
 	rldicr  %r31, %r31, 32,31
@@ -77,10 +77,10 @@ hold_all_but_core_0:
 	add     %r4, %r4, %r3
 	li      %r5, 1
 	stw     %r5, 0(%r4)
-	lis 	%r28, 0x8000
-	rldicr 	%r28, %r28, 32,31
-	oris 	%r28, %r28, secondary_hold_addr@h
-	ori 	%r28, %r28, secondary_hold_addr@l
+//	lis 	%r28, 0x8000
+//	rldicr 	%r28, %r28, 32,31
+//	oris 	%r28, %r28, secondary_hold_addr@h
+//	ori 	%r28, %r28, secondary_hold_addr@l
 
 /*
 	// 80000000.00199992 - original hold address
@@ -105,26 +105,31 @@ hold_all_but_core_0:
 	
 	li      %r0, 0
 	std     %r0, 0(%r29)
+//idlecorewait:
+//	ld      %r3, 0(%r29)
+//	cmpldi  %r3, 0
+//	bne     corecont
+//	lwz     %r3, 0(%r28)
+//	cmplwi  %r3, 0
+//	beq     idlecorewait
+//	lis     %r3, 1
+//	mtctr   %r3
 idlecorewait:
-	ld      %r3, 0(%r29)
-	cmpldi  %r3, 0
-	bne     corecont
-	lwz     %r3, 0(%r28)
-	cmplwi  %r3, 0
-	beq     idlecorewait
-	lis     %r3, 1
-	mtctr   %r3
+    ld      %r3, 0(%r29)
+    cmpldi  %r3, 0
+    bne     corecont
+    b       idlecorewait
 
-fastsleep:	// give some time for core0 to catch up?
-	nop
-	bdnz    fastsleep
+//fastsleep:	// give some time for core0 to catch up?
+//	nop
+//	bdnz    fastsleep
 
-startXell:
-	lis     %r31, 0x8000
-	rldicr  %r31, %r31, 32,31
-	oris    %r31, %r31, 0x1C04 		// 80000000.1c040000 Xell Entry
-	mtlr    %r31
-	blr
+//startXell:
+//	lis     %r31, 0x8000
+//	rldicr  %r31, %r31, 32,31
+//	oris    %r31, %r31, 0x1C04 		// 80000000.1c040000 Xell Entry
+//	mtlr    %r31
+//	blr
 
 corecont:
 	mfspr   %r3, SPR_HID6
